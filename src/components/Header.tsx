@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useChromeTheme } from "@/components/ChromeTheme";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -51,10 +52,7 @@ export function Header() {
     <header ref={headerRef} className="site-header" data-scrolled={scrolled}>
       <div className="header-layout">
         <a href="#main" className="header-brand" aria-label={site.brand}>
-          <span className="font-serif text-2xl font-semibold leading-none tracking-tight sm:text-[1.75rem]">
-            {site.name}
-          </span>
-          <span className="header-brand-caption">Coaching</span>
+          <Image src="/images/pam-coaching-logo.svg" alt="" width={184} height={64} unoptimized />
         </a>
 
         <nav aria-label="Main" className="header-navigation">
