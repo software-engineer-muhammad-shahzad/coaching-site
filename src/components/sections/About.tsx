@@ -7,10 +7,10 @@ export function About() {
       <div className="container-page grid items-center gap-8 md:grid-cols-[2fr_3fr] lg:gap-20">
         <div data-reveal="" className="order-2 md:order-1">
           <Image
-            src="/images/about.jpg"
-            alt="Illustration of two cups of tea on a table beside a leafy plant"
+            src="/images/about-photo.webp"
+            alt="Two ceramic cups on a table between chairs in a sunlit room"
             width={960}
-            height={1080}
+            height={1200}
             sizes="(min-width: 72rem) 26rem, (min-width: 48rem) 38vw, (min-width: 33rem) 28rem, calc(100vw - 2.5rem)"
             className="mx-auto aspect-[4/3] w-full max-w-md rounded-3xl object-cover md:aspect-[5/6] ring-1 ring-line shadow-[0_12px_36px_#25382d16]"
           />

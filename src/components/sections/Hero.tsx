@@ -35,10 +35,10 @@ export function Hero() {
         </div>
 
         <Image
-          src="/images/hero.jpg"
-          alt="Illustration of a path winding through warm hills toward a rising sun"
-          width={1200}
-          height={1500}
+          src="/images/hero-photo.webp"
+          alt="A footpath winding through grassy hills at sunrise"
+          width={1122}
+          height={1402}
           sizes="(min-width: 72rem) 32rem, (min-width: 48rem) 46vw, (min-width: 35rem) 32rem, calc(100vw - 2.5rem)"
           loading="eager"
           fetchPriority="high"

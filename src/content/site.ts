@@ -28,17 +28,17 @@ export const services = [
   {
     title: "Navigating change",
     text: "When life shifts, it can be hard to know what to do first. Make room to sort through what’s changing, what matters now, and what feels like a manageable next step.",
-    image: "/images/service-career.jpg",
+    image: "/images/service-career-photo.webp",
   },
   {
     title: "Rebuilding confidence",
     text: "If you’ve been second-guessing yourself, we can look at the strengths you already use and find ways to bring them into the decisions you’re facing.",
-    image: "/images/service-habits.jpg",
+    image: "/images/service-habits-photo.webp",
   },
   {
     title: "Finding your direction",
     text: "If you feel stuck or pulled in several directions, we can name what matters most to you and explore a next step that fits your everyday life.",
-    image: "/images/service-clarity.jpg",
+    image: "/images/service-clarity-photo.webp",
   },
 ];
 
