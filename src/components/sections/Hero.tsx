@@ -42,7 +42,7 @@ export function Hero() {
           sizes="(min-width: 72rem) 32rem, (min-width: 48rem) 46vw, (min-width: 35rem) 32rem, calc(100vw - 2.5rem)"
           loading="eager"
           fetchPriority="high"
-          className="mx-auto aspect-[6/5] w-full max-w-[34rem] rounded-t-[45%] rounded-b-3xl object-cover object-[50%_56%] ring-1 ring-line shadow-[0_18px_44px_#48301a20] md:aspect-[5/6]"
+          className="mx-auto aspect-[6/5] w-full max-w-[34rem] rounded-t-[45%] rounded-b-3xl object-cover object-[50%_56%] ring-1 ring-line shadow-[0_18px_44px_#48301a20] max-md:order-first md:aspect-[5/6]"
         />
       </div>
     </section>
