@@ -1,7 +1,9 @@
 ﻿"use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { bookingHref, bookingLabel, navLinks } from "@/content/site";
+import { TalkLink } from "@/components/TalkLink";
+import { navLinks } from "@/content/site";
 
 export function MobileMenu({ active }: { active: string }) {
   const [open, setOpen] = useState(false);
@@ -70,25 +72,19 @@ export function MobileMenu({ active }: { active: string }) {
         <ul className="container-page divide-y divide-(--header-line) py-2">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 onClick={() => setOpen(false)}
-                aria-current={active === link.href ? "location" : undefined}
+                aria-current={active === link.href ? "page" : undefined}
                 className="header-link header-mobile-link"
               >
                 {link.label}
                 <span aria-hidden="true">→</span>
-              </a>
+              </Link>
             </li>
           ))}
           <li className="py-3 sm:hidden">
-            <a
-              href={bookingHref}
-              onClick={() => setOpen(false)}
-              className="header-booking flex min-h-11 w-full items-center justify-center rounded-lg font-semibold"
-            >
-              {bookingLabel}
-            </a>
+            <TalkLink className="w-full" onClick={() => setOpen(false)} />
           </li>
         </ul>
       </nav>

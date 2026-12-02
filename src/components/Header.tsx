@@ -1,67 +1,40 @@
 ﻿"use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useChromeTheme } from "@/components/ChromeTheme";
 import { MobileMenu } from "@/components/MobileMenu";
-import { bookingHref, bookingLabel, navLinks, site } from "@/content/site";
+import { TalkLink } from "@/components/TalkLink";
+import { navLinks, site } from "@/content/site";
 
 export function Header() {
-  const headerRef = useRef<HTMLElement>(null);
-  const [active, setActive] = useState("");
+  const active = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const { dark, toggleAppearance } = useChromeTheme();
 
   useEffect(() => {
-    const header = headerRef.current;
-    const sections = navLinks.flatMap(({ href }) => {
-      const section = document.getElementById(href.slice(1));
-      return section ? [section] : [];
-    }).reverse();
-    let frame = 0;
-
-    const update = () => {
-      setScrolled(window.scrollY > 12);
-      const boundary = (header?.getBoundingClientRect().bottom ?? 0) + 32;
-      const current = sections.find(
-        (section) => section.getBoundingClientRect().top <= boundary,
-      );
-      setActive(current ? `#${current.id}` : "");
-    };
-    const scheduleUpdate = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(update);
-    };
-
-    const resize = new ResizeObserver(scheduleUpdate);
-    const main = document.getElementById("main");
-    if (main) resize.observe(main);
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    scheduleUpdate();
-
-    return () => {
-      resize.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-    };
+    const update = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
   return (
-    <header ref={headerRef} className="site-header" data-scrolled={scrolled}>
+    <header className="site-header" data-scrolled={scrolled}>
       <div className="header-layout">
-        <a href="#main" className="header-brand" aria-label={site.brand}>
+        <Link href="/" className="header-brand" aria-label={site.brand}>
           <Image src="/images/pam-coaching-logo.svg" alt="" width={184} height={64} unoptimized />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="header-navigation">
           <ul className="flex items-center gap-4 xl:gap-6">
             {navLinks.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} aria-current={active === href ? "location" : undefined} className="header-link header-desktop-link">
+                <Link href={href} aria-current={active === href ? "page" : undefined} className="header-link header-desktop-link">
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -77,10 +50,7 @@ export function Header() {
               )}
             </svg>
           </button>
-          <a href={bookingHref} className="header-booking header-desktop-booking">
-            {bookingLabel}
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
-          </a>
+          <TalkLink className="header-desktop-booking" />
           <MobileMenu active={active} />
         </div>
       </div>

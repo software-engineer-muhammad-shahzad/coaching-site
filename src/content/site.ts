@@ -5,19 +5,22 @@
   email: process.env.NEXT_PUBLIC_COACHING_EMAIL?.trim() || undefined,
   title: "Life Coaching with Pam | Life Transitions & Confidence",
   description:
-    "One-to-one life coaching with Pam for navigating change, reconnecting with your strengths, and deciding what comes next.",
+    "One-to-one life coaching with Pam for life transitions, self-confidence, and reconnecting with your strengths.",
 };
 
-export const bookingHref = "#contact";
+export const bookingHref = "/contact";
 export const bookingLabel = "Let’s talk";
+export const aboutCoachingHref = "/about-coaching";
 
 export const navLinks = [
-  { href: "#about", label: "Meet Pam" },
-  { href: "#services", label: "Coaching" },
-  { href: "#process", label: "How it works" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
-];
+  { href: "/about", label: "Meet Pam" },
+  { href: "/services", label: "Coaching" },
+  { href: "/process", label: "How it works" },
+  { href: aboutCoachingHref, label: "About" },
+  { href: "/resources", label: "Resources" },
+  { href: "/faq", label: "FAQ" },
+  { href: bookingHref, label: "Contact" },
+] as const;
 
 export const highlights = [
   "One-to-one life coaching",
@@ -32,7 +35,7 @@ export const services = [
   },
   {
     title: "Rebuilding confidence",
-    text: "If you’ve been second-guessing yourself, we can look at the strengths you already use and find ways to bring them into the decisions you’re facing.",
+    text: "If you’ve been second-guessing yourself, we can look at moments when you trusted your judgment and what helped. Together, we can find a small way to draw on those strengths again.",
     image: "/images/service-habits-photo.webp",
   },
   {
@@ -57,25 +60,51 @@ export const steps = [
   },
 ];
 
-export const faqs = [
+export const faqGroups = [
   {
-    question: "What can I bring to life coaching?",
-    answer:
-      "You might be navigating a change, feeling unsure what to do next, or hoping to trust your decisions more. We can start with whatever feels most important to you right now.",
+    id: "getting-started",
+    title: "Getting started",
+    questions: [
+      {
+        question: "What can I bring to life coaching?",
+        answer: "You might be navigating a change, feeling unsure what to do next, or hoping to trust your decisions more. We can start with whatever feels most important to you right now.",
+      },
+      {
+        question: "Do I need a clear goal before I reach out?",
+        answer: "You can start with a situation you’d like to talk through or a sense that something needs to change. Figuring out where to begin can be part of the conversation.",
+      },
+    ],
   },
   {
-    question: "What does a session feel like?",
-    answer:
-      "Clients have described talking with me as an easy conversation in a living room. We’ll make time to talk things through, notice what’s already helping, and decide what you’d like to try next.",
+    id: "coaching-sessions",
+    title: "Coaching sessions",
+    questions: [
+      {
+        question: "What does a session feel like?",
+        answer: "Clients have told me it feels like sitting in my living room for a casual conversation. You can bring whatever is on your mind, and we’ll take the conversation at your pace.",
+      },
+      {
+        question: "What does life coaching focus on?",
+        answer: "Life coaching focuses on personal goals, strengths, everyday decisions, and practical next steps.",
+      },
+      {
+        question: "What if my priorities change?",
+        answer: "Bring up what has changed. We can revisit what you’d like to focus on and decide together what would be useful to talk about next.",
+      },
+    ],
   },
   {
-    question: "Do I need a clear goal before I reach out?",
-    answer:
-      "You can start with a situation you’d like to talk through or a sense that something needs to change. Figuring out where to begin can be part of the conversation.",
-  },
-  {
-    question: "What does life coaching focus on?",
-    answer:
-      "Life coaching focuses on personal goals, strengths, everyday decisions, and practical next steps. Mental health care is outside the scope of this service.",
+    id: "scheduling",
+    title: "Scheduling and fees",
+    questions: [
+      {
+        question: "Where can I ask about availability, session length, or fees?",
+        answer: "Send me a note with the details you’d like to know before you decide whether to get started.",
+      },
+      {
+        question: "What should I include in my first message?",
+        answer: "A sentence or two about what brought you here is enough. Include any questions you have, and share as much as you’re comfortable with.",
+      },
+    ],
   },
 ];

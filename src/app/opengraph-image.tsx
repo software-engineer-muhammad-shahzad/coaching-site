@@ -23,7 +23,7 @@ export default function OpenGraphImage() {
         <div style={{ fontSize: 32, color: "#994229" }}>Life coaching</div>
         <div style={{ fontSize: 76, marginTop: 24 }}>{site.brand}</div>
         <div style={{ fontSize: 34, marginTop: 24, color: "#62554b" }}>
-          Clarity, confidence and lasting change
+          Support for life transitions and building confidence
         </div>
       </div>
     ),

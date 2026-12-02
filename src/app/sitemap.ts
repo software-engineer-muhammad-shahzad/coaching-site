@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { navLinks, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: new URL("/", site.url).toString() }];
+  return ["/", ...navLinks.map(({ href }) => href)].map((path) => ({
+    url: new URL(path, site.url).toString(),
+  }));
 }

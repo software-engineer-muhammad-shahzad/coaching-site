@@ -1,5 +1,8 @@
 ﻿import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
+import { ReadingProgress } from "@/components/ScrollMotion";
 import { ChromeTheme } from "@/components/ChromeTheme";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -31,8 +34,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fffaf2",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -43,7 +45,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${fraunces.variable}`}
     >
       <body>
-        <ChromeTheme>{children}</ChromeTheme>
+        <ChromeTheme>
+          <a
+            href="#main"
+            className="sr-only rounded-full bg-action font-semibold text-on-action focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:z-50 focus:px-6 focus:py-3"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <ReadingProgress />
+          <main id="main" tabIndex={-1} className="grow focus:outline-none">
+            {children}
+          </main>
+          <Footer />
+        </ChromeTheme>
       </body>
     </html>
   );

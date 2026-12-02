@@ -1,38 +1,51 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef, useState, type HTMLAttributes } from "react";
 
-/** Fades in `[data-reveal]` elements as they scroll into view. */
-export function ScrollReveal() {
+type ScrollRevealProps = HTMLAttributes<HTMLElement> & {
+  as?: "div" | "h2" | "li" | "section";
+};
+
+export function ScrollReveal({ as: Element = "div", ...props }: ScrollRevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [state, setState] = useState<"" | "pending" | "shown">("");
+
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const element = ref.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!element || motion.matches || !("IntersectionObserver" in window)) return;
+    if (element.getBoundingClientRect().top < window.innerHeight) return;
 
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        const element = entry.target as HTMLElement;
-        if (entry.isIntersecting) {
-          if (element.dataset.reveal === "pending") {
-            element.dataset.reveal = "shown";
-          }
-          observer.unobserve(element);
-        } else if (
-          element.dataset.reveal === "" &&
-          entry.boundingClientRect.top > 0
-        ) {
-          // Only hide what is still below the viewport, to avoid any flash.
-          element.dataset.reveal = "pending";
-        }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setState("shown");
+        observer.disconnect();
+      } else if (entry.boundingClientRect.top >= window.innerHeight) {
+        setState("pending");
+      } else {
+        setState("");
       }
     });
+    observer.observe(element);
 
-    const elements = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    elements.forEach((element) => observer.observe(element));
-
-    return () => {
+    const reset = () => {
       observer.disconnect();
-      elements.forEach((element) => (element.dataset.reveal = ""));
+      setState("");
+    };
+    motion.addEventListener("change", reset);
+    return () => {
+      motion.removeEventListener("change", reset);
+      observer.disconnect();
     };
   }, []);
 
-  return null;
+  return (
+    <Element
+      {...props}
+      ref={(element: HTMLElement | null) => {
+        ref.current = element;
+      }}
+      data-reveal={state}
+    />
+  );
 }

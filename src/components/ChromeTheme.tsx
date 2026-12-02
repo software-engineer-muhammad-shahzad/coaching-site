@@ -13,16 +13,24 @@ export function ChromeTheme({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
+    const preference = window.matchMedia("(prefers-color-scheme: dark)");
+    function updateAppearance() {
       let saved: string | null = null;
       try {
         saved = localStorage.getItem(storageKey);
       } catch {
         // Use the system preference when browser storage is unavailable.
       }
-      setDark(saved === null ? matchMedia("(prefers-color-scheme: dark)").matches : saved === "dark");
-    });
-    return () => cancelAnimationFrame(frame);
+      setDark(saved === "dark" || (saved !== "light" && preference.matches));
+    }
+    const frame = requestAnimationFrame(updateAppearance);
+    preference.addEventListener("change", updateAppearance);
+    window.addEventListener("storage", updateAppearance);
+    return () => {
+      cancelAnimationFrame(frame);
+      preference.removeEventListener("change", updateAppearance);
+      window.removeEventListener("storage", updateAppearance);
+    };
   }, []);
 
   function toggleAppearance() {
@@ -37,7 +45,9 @@ export function ChromeTheme({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ dark, toggleAppearance }}>
-      <div data-appearance={dark ? "dark" : "light"}>{children}</div>
+      <div className="app-theme flex min-h-dvh flex-col" data-appearance={dark ? "dark" : "light"}>
+        {children}
+      </div>
     </ThemeContext.Provider>
   );
 }

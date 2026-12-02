@@ -1,10 +1,11 @@
 ﻿"use client";
 
+import { ScrollReveal } from "@/components/ScrollReveal";
 import type { PointerEvent } from "react";
 import Image from "next/image";
 import { services } from "@/content/site";
 
-function moveCard(event: PointerEvent<HTMLLIElement>) {
+function moveCard(event: PointerEvent<HTMLElement>) {
   if (
     event.pointerType !== "mouse" ||
     !window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches
@@ -22,31 +23,31 @@ function moveCard(event: PointerEvent<HTMLLIElement>) {
   card.dataset.tracking = "true";
 }
 
-function resetCard(event: PointerEvent<HTMLLIElement>) {
+function resetCard(event: PointerEvent<HTMLElement>) {
   delete event.currentTarget.dataset.tracking;
 }
 
-export function Services() {
+export function Services({ heading: Heading = "h2" }: { heading?: "h1" | "h2" } = {}) {
   return (
     <section id="services" aria-labelledby="services-title" className="section">
       <div className="container-page">
-        <div data-reveal="" className="max-w-2xl">
+        <ScrollReveal className="max-w-2xl">
           <p className="eyebrow">Coaching</p>
-          <h2 id="services-title" className="heading-2">
+          <Heading id="services-title" className="heading-2">
             Support for the change you are facing
-          </h2>
-        </div>
+          </Heading>
+        </ScrollReveal>
         <ul className="mt-8 grid gap-5 md:mt-10 md:grid-cols-3 lg:gap-7">
           {services.map((service) => (
-            <li
+            <ScrollReveal
+              as="li"
               key={service.title}
-              data-reveal=""
               className="service-card mx-auto w-full max-w-md md:max-w-none"
               onPointerMove={moveCard}
               onPointerLeave={resetCard}
               onPointerCancel={resetCard}
             >
-              <div className="service-card-surface h-full overflow-hidden rounded-3xl border border-line bg-paper shadow-[0_10px_30px_#48301a0d]">
+              <div className="theme-card service-card-surface h-full overflow-hidden rounded-3xl border border-line bg-paper shadow-[0_10px_30px_#48301a0d]">
                 {/* Decorative: the heading and text carry the meaning. */}
                 <div className="overflow-hidden">
                   <Image
@@ -63,7 +64,7 @@ export function Services() {
                   <p className="mt-3 leading-relaxed text-muted">{service.text}</p>
                 </div>
               </div>
-            </li>
+            </ScrollReveal>
           ))}
         </ul>
       </div>
