@@ -1,5 +1,6 @@
 ﻿import { ScrollReveal } from "@/components/ScrollReveal";
 import { site } from "@/content/site";
+import { ContactForm } from "@/components/ContactForm";
 
 export function Contact({ heading: Heading = "h2" }: { heading?: "h1" | "h2" } = {}) {
   return (
@@ -16,17 +17,16 @@ export function Contact({ heading: Heading = "h2" }: { heading?: "h1" | "h2" } =
               Tell me what brought you here or ask a question about life coaching. I look forward to meeting you and hearing what you’d like to work on.
             </p>
           </div>
-          {site.email ? (
+          {site.email && (
             <a
               href={`mailto:${site.email}?subject=Life%20coaching%20inquiry`}
               className="btn justify-self-start bg-paper text-ink hover:bg-mist focus-visible:outline-current!"
             >
               Email Pam
             </a>
-          ) : (
-            <p className="max-w-[20ch] border-l border-current/40 pl-4 text-sm font-medium">Contact details are coming soon.</p>
           )}
         </ScrollReveal>
+        <ContactForm email={site.email} />
       </div>
     </section>
   );
