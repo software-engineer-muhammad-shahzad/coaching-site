@@ -8,12 +8,12 @@ export function About({ heading: Heading = "h2" }: { heading?: "h1" | "h2" } = {
       <div className="container-page grid items-center gap-8 md:grid-cols-[2fr_3fr] lg:gap-20">
         <ScrollReveal>
           <Image
-            src="/images/about-photo.webp"
-            alt="Two ceramic cups on a table between chairs in a sunlit room"
-            width={960}
-            height={1200}
+            src="/images/pam-portrait.webp"
+            alt="Pam smiling"
+            width={1178}
+            height={1335}
             sizes="(min-width: 72rem) 26rem, (min-width: 48rem) 38vw, (min-width: 33rem) 28rem, calc(100vw - 2.5rem)"
-            className="mx-auto aspect-[4/3] w-full max-w-md rounded-3xl object-cover md:aspect-[5/6] ring-1 ring-line shadow-[0_12px_36px_#25382d16]"
+            className="mx-auto h-auto w-full max-w-md rounded-b-3xl"
           />
         </ScrollReveal>
         <ScrollReveal className="about-copy">

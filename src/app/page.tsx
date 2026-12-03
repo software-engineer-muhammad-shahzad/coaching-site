@@ -29,12 +29,12 @@ export default function Home() {
         <div className="container-page grid items-center gap-8 md:grid-cols-2 lg:gap-16">
           <ScrollReveal>
             <Image
-              src="/images/about-photo.webp"
-              alt="Two ceramic cups on a table between chairs in a sunlit room"
-              width={960}
-              height={1200}
+              src="/images/pam-portrait.webp"
+              alt="Pam smiling"
+              width={1178}
+              height={1335}
               sizes="(min-width: 72rem) 32rem, (min-width: 48rem) 46vw, calc(100vw - 2.5rem)"
-              className="aspect-[4/3] w-full rounded-3xl object-cover"
+              className="mx-auto h-auto w-full max-w-md rounded-b-3xl"
             />
           </ScrollReveal>
           <ScrollReveal>
